@@ -14,7 +14,7 @@ This repository contains the scripts, notebooks, and lexical resources used to b
 ### 2. Code-Switching G2P Transliteration & Text Cleaning
 - `g2p_and_clean.ipynb` — Converts Latin-script French and English tokens into Arabic script via `espeak-ng` and `phonemizer` (`advanced_ipa_to_arabic`), and removes Arabic diacritics (*tashkeel*) and punctuation.
 - `correction_rules.json` — Manual correction table (1,419 entries across 88 transcript files) handling noisy tokens, digit-clitic boundaries, and segment removals (`pop`).
-- `french_darija_dict.txt` — Phonetic transliteration dictionary (2,848 entries) mapping Latin-script tokens to Arabic script.
+- `french_darija_dict.txt` — Phonetic transliteration dictionary (2,846 entries) mapping Latin-script tokens to Arabic script.
 - `process_transcripts.py` — Applies `correction_rules.json` (replacements and `pop` removals) and punctuation cleanup across transcript JSON files.
 - `detect_lang.py` — Audits transcript files for French vs. English vs. mixed/undetermined token presence.
 - `extract_dict.py`, `fill_dict.py`, `check.py` — Helper scripts for extracting, populating, and verifying dictionary entries.
