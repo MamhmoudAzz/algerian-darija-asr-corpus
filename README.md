@@ -4,7 +4,8 @@ This repository contains the scripts, notebooks, and lexical resources used to b
 
 ## Pipeline Overview
 
-### 1. Data Collection, Audio Segmentation & Transcript Preparation
+### 1. Corpus Metadata Manifest & Audio Segmentation
+- `corpus_manifest.csv` — Segment-level metadata manifest covering all 33,362 exported WAV chunks across 156 videos (`export`, `video_folder`, `segment_id`, `wav_filename`, `wav_status`, `wav_duration_s`, `wav_bytes`, `start_s`, `end_s`, `word_count`; 32,137 non-empty WAVs totalling 153.27 h), allowing independent verification of corpus accounting without redistributing copyrighted broadcast audio.
 - `transcript_maker_playlist_mentioned.ipynb` — End-to-end acquisition and preparation notebook:
   - Downloads Arabic `json3` subtitles (`writesubtitles=True`, `writeautomaticsub=True`) and 16 kHz mono WAV audio via `yt-dlp` and `ffmpeg`.
   - Groups caption words into time windows (`WINDOW_SIZE`), snaps each segment end to the next segment start, and cuts WAV chunks with a 0.15 s lead-in (`audio_{video}_{id}.wav` + `bundled_transcript.json`).
