@@ -12,12 +12,11 @@ This repository contains the scripts, notebooks, and lexical resources used to b
   - Renumbers and packages `video_X` folders, extracts and cleans per-video transcript JSON files (removing bracketed annotations, invisible Unicode direction marks, and stray apostrophes), scans for non-Arabic tokens to build `correction_rules.json`, applies rule rewrites and segment drops (`pop`), and zips folders for upload.
 
 ### 2. Code-Switching G2P Transliteration & Text Cleaning
-- `g2p_and_clean.ipynb` — Converts Latin-script French and English tokens into Arabic script via `espeak-ng` and `phonemizer` (`advanced_ipa_to_arabic`), and removes Arabic diacritics (*tashkeel*) and punctuation.
-- `correction_rules.json` — Manual correction table (1,419 entries across 88 transcript files) handling noisy tokens, digit-clitic boundaries, and segment removals (`pop`).
-- `french_darija_dict.txt` — Phonetic transliteration dictionary (2,846 entries) mapping Latin-script tokens to Arabic script.
+- `g2p_and_clean.ipynb` — Converts Latin-script French and English tokens into Arabic script via `espeak-ng` and `phonemizer` (`advanced_ipa_to_arabic`), populates the phonetic mappings in `correction_rules.json`, and removes Arabic diacritics (*tashkeel*) and punctuation.
+- `correction_rules.json` — Normalisation and G2P table (1,419 entries across 88 transcript files, including 1,230 Arabic-script phonetic mappings for Latin-script tokens, digit-clitic boundary rewrites, and segment removals `pop`).
 - `process_transcripts.py` — Applies `correction_rules.json` (replacements and `pop` removals) and punctuation cleanup across transcript JSON files.
 - `detect_lang.py` — Audits transcript files for French vs. English vs. mixed/undetermined token presence.
-- `extract_dict.py`, `fill_dict.py`, `check.py` — Helper scripts for extracting, populating, and verifying dictionary entries.
+- `check.py` — Verifies populated transformation entries in `correction_rules.json`.
 
 ### 3. Whisper Fine-Tuning & Evaluation
 - `whisper_train_eval.ipynb` — Loads paired audio and cleaned transcripts into a Hugging Face `Dataset` (16 kHz), creates the 95/5 train/evaluation split (`seed=42`), fine-tunes Whisper checkpoints with `Seq2SeqTrainer`, and evaluates Word Error Rate (WER) with `jiwer` via `evaluate`.
